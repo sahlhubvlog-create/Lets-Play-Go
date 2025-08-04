@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Camera Share (Consensual)</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    video { width: 90%; max-width: 600px; border: 2px solid #333; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Camera Access Test</h1>
+  <p>Click "Allow" when asked to share your camera.</p>
+  <video id="video" autoplay playsinline></video>
+
+  <script>
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(function(stream) {
+        document.getElementById('video').srcObject = stream;
+      })
+      .catch(function(error) {
+        alert('Camera access denied or error: ' + error);
+      });
+  </script>
+</body>
+</html>
+# Lets-Play
